@@ -55,29 +55,14 @@
 
 | 文件 | 适用设备 | 使用方式 |
 | --- | --- | --- |
-| `NextKit-2.0-build25.exe` | Windows 64 位电脑 | 双击运行 |
-| `NextKit-2.0-build25-android-arm64-v8a.apk` | 64 位 ARM 安卓设备 | 传到手机后安装 |
-| `NextKit-2.0-build25-android-armeabi-v7a.apk` | 32 位 ARM 安卓设备 | 传到手机后安装 |
+| `NextKit-2.0-buildxx.exe` | Windows 64 位电脑 | 双击运行 |
+| `NextKit-2.0-buildxx-android-arm64-v8a.apk` | 64 位 ARM 安卓设备 | 传到手机后安装 |
+| `NextKit-2.0-buildxx-android-armeabi-v7a.apk` | 32 位 ARM 安卓设备 | 传到手机后安装 |
 
 - **Windows**：需要系统具备 Microsoft WebView2 Runtime，软件通过内置窗口运行。
 - **Android**：支持 Android 8.0 / API 26 及以上；按设备架构选择一种 APK。
 - **包名兼容**：`com.nextkit.app` 与旧 `com.cfscan.app` 使用不同签名，手机升级时需先卸载旧版。
 - 目录内同时保留 `CFScan-*` 等同内容旧命名文件，仅为历史兼容，新下载请使用上表的 NextKit 命名。
-
-`SHA256SUMS.txt` 提供上述产物的校验值，下载后建议先核对哈希。
-
-### 3.2 DEX 加壳版（实验性）
-
-从 `release_assets/2.0-hardened/` 中选择：
-
-| 文件 | 适用设备 | 状态 |
-| --- | --- | --- |
-| `NextKit-2.0-build25-arm64-v8a-hardened.apk` | 64 位 ARM 安卓设备 | 实验性，待真机验证 |
-| `NextKit-2.0-build25-armeabi-v7a-hardened.apk` | 32 位 ARM 安卓设备 | 实验性，待真机验证 |
-
-加壳版将业务 dex 用 AES-256-GCM 加密为 `assets/shell_payload.dat`，启动时内存解密加载，`libcfdata.so` 保持原样不做加密、改名或移动。已通过 8 项静态验证，包括业务 dex 分离、解密闭环、so 哈希一致、v2 签名与 16384 页对齐。
-
-**动态启动尚未在真机验证通过。**不同安卓版本与模拟器环境可能存在差异，建议先装在测试设备上确认可以正常启动，再考虑日常使用。随包附带的 `shell_key.txt` 是解密加壳内容的唯一密钥，丢失后无法恢复，请勿入库或外传。验证明细见 [verify_report.json](release_assets/2.0-hardened/verify_report.json)。
 
 ## 四、快速上手
 
