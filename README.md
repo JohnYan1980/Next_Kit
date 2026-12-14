@@ -13,7 +13,7 @@
 | 项目 | 说明 |
 | --- | --- |
 | 软件名称 | Next Kit |
-| 显示版本 | **2.0**，当前发布批次 build25 |
+| 显示版本 | **2.4.1**，当前发布批次 build33 |
 | 主要平台 | Windows x64、Android ARMv7 / ARM64、Linux CLI |
 | 核心语言 | Go，界面为内嵌 HTML / JavaScript，安卓外壳为 Java |
 | 界面 | 内置图形界面，支持深色 / 浅色主题 |
